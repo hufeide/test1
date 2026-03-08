@@ -8,7 +8,7 @@ dist/
 # Claude Project 状态文件（可选追踪）
 .guide_state
 .guide_history
-.tudos
+.todos
 
 # 源代码目录（可选，如果希望追踪代码则删除）
 # src/

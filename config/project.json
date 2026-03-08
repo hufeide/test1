@@ -1,13 +1,13 @@
 {
   "github": {
     "user": "hufeide",
-    "repo": "test1",
-    "url": "https://github.com/hufeide/test1.git",
+    "repo": "test2",
+    "url": "https://github.com/hufeide/test2.git",
     "token": ""
   },
   "project": {
-    "name": "test1",
-    "description": "Harness 技能示例项目",
+    "name": "test2",
+    "description": "我的项目",
     "default_branch": "main"
   }
 }
