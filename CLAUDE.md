@@ -32,9 +32,26 @@ npm run lint
 │   ├── plans/       # 计划文档
 │   └── decisions/   # 决策记录
 ├── scripts/         # 工具脚本
-├── src/             # 源代码
-└── tests/           # 测试文件
+├── src/             # 源代码（所有代码文件）
+│   ├── html/        # HTML 文件
+│   ├── css/         # CSS 样式文件
+│   ├── js/          # JavaScript 文件
+│   └── images/      # 图片资源
+├── tests/           # 测试文件
+└── dist/            # 构建输出（HTML/CSS/JS 平铺结构）
 ```
+
+## 代码组织规则
+
+**所有源代码必须放到 `src/` 目录下：**
+- HTML 文件 → `src/html/`
+- CSS 文件 → `src/css/`
+- JavaScript 文件 → `src/js/`
+- 图片资源 → `src/images/`
+
+**构建输出：**
+- 项目构建时，`src/` 下的文件会被平铺到 `dist/` 目录
+- `dist/index.html` 是入口文件
 
 ## 工作流
 
