@@ -3,69 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>后室迷宫探索器 - Level 0</title>
+    <title>致我最爱的人</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🚪 后室迷宫探索器</h1>
-            <p class="subtitle">Level 0 - 探索未知的空间</p>
-        </header>
+    <!-- 漂浮爱心背景容器 -->
+    <div id="floating-hearts"></div>
 
-        <div class="controls">
-            <button id="regenerateBtn">🔄 生成新迷宫</button>
-            <span class="zoom-controls">
-                <button id="zoomInBtn">🔍+</button>
-                <span id="zoomLevel">100%</span>
-                <button id="zoomOutBtn">🔍-</button>
-            </span>
-        </div>
-
-        <div class="map-container">
-            <div class="map-wrapper">
-                <div id="maze" class="maze"></div>
+    <!-- 主内容区域 -->
+    <main>
+        <!-- Section 1: 英雄区 -->
+        <section id="hero" class="section hero-section">
+            <div class="content">
+                <div class="big-heart">❤️</div>
+                <h1 class="title">致我最爱的人</h1>
+                <p class="subtitle">遇见你，是我此生最美好的意外</p>
             </div>
-        </div>
+        </section>
 
-        <div class="legend">
-            <h3>图例</h3>
-            <div class="legend-items">
-                <div class="legend-item">
-                    <div class="legend-color room"></div>
-                    <span>普通房间</span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color wall"></div>
-                    <span>墙壁</span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color entity"></div>
-                    <span>⚠️ 实体</span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color exit"></div>
-                    <span>🚪 安全出口</span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color item"></div>
-                    <span>📦 物品</span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color marked"></div>
-                    <span>📌 已标记</span>
+        <!-- Section 2: 回忆区 -->
+        <section id="memories" class="section memories-section">
+            <div class="content">
+                <h2 class="section-title">我们的回忆</h2>
+                <div class="text-block fade-in">
+                    <p>还记得我们第一次相遇的那一刻吗？</p>
+                    <p>你的笑容像春日暖阳，温暖了我的心房。</p>
+                    <p>从那天起，我的生活变得不一样了。</p>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="info-panel">
-            <h3>房间信息</h3>
-            <p id="roomInfo">点击房间查看详情</p>
-        </div>
+        <!-- Section 3: 情书区 -->
+        <section id="letter" class="section letter-section">
+            <div class="content">
+                <h2 class="section-title">想对你说的话</h2>
+                <div class="text-block fade-in">
+                    <p>每一天，我都在感谢命运让我们相遇。</p>
+                    <p>你的温柔、你的善良、你的一切，都让我深深着迷。</p>
+                    <p>谢谢你出现在我的生命里，成为我最珍贵的宝藏。</p>
+                    <p>愿未来的每一天，都能与你相伴。</p>
+                </div>
+            </div>
+        </section>
 
-        <footer>
-            <p>拖拽地图浏览 | 滚轮缩放 | 点击标记房间</p>
-        </footer>
+        <!-- Section 4: 祝福区 -->
+        <section id="wishes" class="section wishes-section">
+            <div class="content">
+                <h2 class="section-title">最美好的祝愿</h2>
+                <div class="text-block fade-in">
+                    <p>愿你永远开心快乐</p>
+                    <p>愿你被这个世界温柔以待</p>
+                    <p>愿我们的故事，永远继续下去</p>
+                </div>
+                <div class="bottom-heart">❤️</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 点击提示 -->
+    <div class="click-hint">
+        <p>💕 点击屏幕，发送爱心 💕</p>
     </div>
 
     <script src="js/app.js"></script>
