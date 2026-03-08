@@ -3,68 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>习惯追踪器</title>
+    <title>后室迷宫探索器 - Level 0</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>📊 习惯追踪器</h1>
-            <p class="subtitle">记录好习惯，告别坏习惯</p>
+            <h1>🚪 后室迷宫探索器</h1>
+            <p class="subtitle">Level 0 - 探索未知的空间</p>
         </header>
 
-        <section class="add-habit-section">
-            <button id="showAddModal" class="btn btn-primary">+ 添加新习惯</button>
-        </section>
+        <div class="controls">
+            <button id="regenerateBtn">🔄 生成新迷宫</button>
+            <span class="zoom-controls">
+                <button id="zoomInBtn">🔍+</button>
+                <span id="zoomLevel">100%</span>
+                <button id="zoomOutBtn">🔍-</button>
+            </span>
+        </div>
 
-        <!-- 添加习惯弹窗 -->
-        <div id="addModal" class="modal">
-            <div class="modal-content">
-                <span class="close">&times;</span>
-                <h2>添加新习惯</h2>
-                <form id="addHabitForm">
-                    <div class="form-group">
-                        <label for="habitName">习惯名称</label>
-                        <input type="text" id="habitName" placeholder="例如：晨跑、阅读..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="habitCategory">习惯类型</label>
-                        <select id="habitCategory">
-                            <option value="good">👍 好习惯</option>
-                            <option value="bad">👎 坏习惯</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary">添加</button>
-                </form>
+        <div class="map-container">
+            <div class="map-wrapper">
+                <div id="maze" class="maze"></div>
             </div>
         </div>
 
-        <!-- 好习惯区域 -->
-        <section class="habit-section">
-            <h2>👍 好习惯</h2>
-            <div id="goodHabits" class="habit-list">
-                <p class="empty-message">暂无好习惯，点击「添加新习惯」开始吧！</p>
+        <div class="legend">
+            <h3>图例</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color room"></div>
+                    <span>普通房间</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color wall"></div>
+                    <span>墙壁</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color entity"></div>
+                    <span>⚠️ 实体</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color exit"></div>
+                    <span>🚪 安全出口</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color item"></div>
+                    <span>📦 物品</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color marked"></div>
+                    <span>📌 已标记</span>
+                </div>
             </div>
-        </section>
+        </div>
 
-        <!-- 坏习惯区域 -->
-        <section class="habit-section">
-            <h2>👎 坏习惯</h2>
-            <div id="badHabits" class="habit-list">
-                <p class="empty-message">暂无坏习惯</p>
-            </div>
-        </section>
-
-        <!-- 统计区域 -->
-        <section class="stats-section">
-            <h2>📅 本月统计</h2>
-            <div id="statsDisplay" class="stats-display">
-                <p class="empty-message">暂无数据</p>
-            </div>
-        </section>
+        <div class="info-panel">
+            <h3>房间信息</h3>
+            <p id="roomInfo">点击房间查看详情</p>
+        </div>
 
         <footer>
-            <p>数据保存在本地，刷新页面不会丢失</p>
+            <p>拖拽地图浏览 | 滚轮缩放 | 点击标记房间</p>
         </footer>
     </div>
 

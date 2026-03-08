@@ -1,272 +1,406 @@
-// 习惯追踪器应用
+/**
+ * 后室迷宫探索器 - Level 0
+ * 使用 DFS 回溯算法生成迷宫
+ */
 
-// ==================== 状态管理 ====================
-let habits = [];
+// 配置
+const CONFIG = {
+    ROWS: 10,
+    COLS: 10,
+    ROOM_SIZE: 40,
+    WALL: 'wall',
+    ROOM: 'room',
+    ENTITY: 'entity',
+    EXIT: 'exit',
+    ITEM: 'item',
+    MARKED: 'marked'
+};
 
-// ==================== 本地存储 ====================
-function loadHabits() {
-    const saved = localStorage.getItem('habits');
-    if (saved) {
-        habits = JSON.parse(saved);
-    }
+// 状态
+let maze = [];
+let markedRooms = new Set();
+let zoomLevel = 1;
+let isDragging = false;
+let startX, startY, translateX = 0, translateY = 0;
+
+// DOM 元素
+const mazeElement = document.getElementById('maze');
+const roomInfoElement = document.getElementById('roomInfo');
+const regenerateBtn = document.getElementById('regenerateBtn');
+const zoomInBtn = document.getElementById('zoomInBtn');
+const zoomOutBtn = document.getElementById('zoomOutBtn');
+const zoomLevelElement = document.getElementById('zoomLevel');
+const mapWrapper = document.querySelector('.map-wrapper');
+
+/**
+ * 初始化迷宫
+ */
+function initMaze() {
+    generateMaze();
+    renderMaze();
+    updateRoomInfo('点击房间查看详情');
 }
 
-function saveHabits() {
-    localStorage.setItem('habits', JSON.stringify(habits));
-}
-
-// ==================== 习惯 CRUD ====================
-function generateId() {
-    return Date.now().toString(36) + Math.random().toString(36).substr(2);
-}
-
-function addHabit(name, category) {
-    const habit = {
-        id: generateId(),
-        name: name,
-        category: category, // 'good' or 'bad'
-        createdAt: new Date().toISOString().split('T')[0],
-        streak: 0,
-        history: []
-    };
-    habits.push(habit);
-    saveHabits();
-    renderHabits();
-    updateStats();
-}
-
-function deleteHabit(id) {
-    habits = habits.filter(h => h.id !== id);
-    saveHabits();
-    renderHabits();
-    updateStats();
-}
-
-function checkIn(id) {
-    const habit = habits.find(h => h.id === id);
-    if (!habit) return;
-
-    const today = new Date().toISOString().split('T')[0];
-
-    // 防止重复打卡
-    if (habit.history.includes(today)) {
-        alert('今天已经打卡过了！');
-        return;
-    }
-
-    habit.history.push(today);
-    habit.streak = calculateStreak(habit.history);
-
-    saveHabits();
-    renderHabits();
-    updateStats();
-}
-
-// 计算连续天数
-function calculateStreak(history) {
-    if (history.length === 0) return 0;
-
-    const sorted = [...history].sort((a, b) => new Date(b) - new Date(a));
-    const today = new Date().toISOString().split('T')[0];
-    const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
-
-    // 检查最近一次打卡是否是今天或昨天
-    const lastCheckIn = sorted[0];
-    if (lastCheckIn !== today && lastCheckIn !== yesterday) {
-        return 0; // 中断了
+/**
+ * 使用 DFS 回溯算法生成迷宫
+ */
+function generateMaze() {
+    // 初始化所有房间为墙壁
+    maze = [];
+    for (let i = 0; i < CONFIG.ROWS; i++) {
+        maze[i] = [];
+        for (let j = 0; j < CONFIG.COLS; j++) {
+            maze[i][j] = {
+                type: CONFIG.WALL,
+                visited: false,
+                row: i,
+                col: j
+            };
+        }
     }
 
-    let streak = 1;
-    let currentDate = new Date(lastCheckIn);
+    // 从 (0, 0) 开始 DFS
+    const stack = [];
+    const startRow = 0;
+    const startCol = 0;
 
-    for (let i = 1; i < sorted.length; i++) {
-        currentDate.setDate(currentDate.getDate() - 1);
-        const expectedDate = currentDate.toISOString().split('T')[0];
+    maze[startRow][startCol].type = CONFIG.ROOM;
+    maze[startRow][startCol].visited = true;
+    stack.push({ row: startRow, col: startCol });
 
-        if (sorted[i] === expectedDate) {
-            streak++;
+    while (stack.length > 0) {
+        const current = stack[stack.length - 1];
+        const neighbors = getUnvisitedNeighbors(current.row, current.col);
+
+        if (neighbors.length > 0) {
+            // 选择随机邻居
+            const next = neighbors[Math.floor(Math.random() * neighbors.length)];
+
+            // 移除中间墙壁，打通房间
+            maze[next.row][next.col].type = CONFIG.ROOM;
+            maze[next.row][next.col].visited = true;
+
+            // 标记中间为房间（打通墙壁）
+            const midRow = current.row + (next.row - current.row) / 2;
+            const midCol = current.col + (next.col - current.col) / 2;
+            maze[midRow][midCol].type = CONFIG.ROOM;
+
+            stack.push({ row: next.row, col: next.col });
         } else {
+            stack.pop();
+        }
+    }
+
+    // 添加一些额外的通路，让迷宫不那么完美
+    addExtraPassages();
+
+    // 随机放置特殊元素
+    placeSpecialElements();
+}
+
+/**
+ * 获取未访问的邻居（隔一个位置）
+ */
+function getUnvisitedNeighbors(row, col) {
+    const neighbors = [];
+    const directions = [
+        { dr: -2, dc: 0 },  // 上
+        { dr: 2, dc: 0 },   // 下
+        { dr: 0, dc: -2 },  // 左
+        { dr: 0, dc: 2 }    // 右
+    ];
+
+    for (const { dr, dc } of directions) {
+        const newRow = row + dr;
+        const newCol = col + dc;
+
+        if (newRow >= 0 && newRow < CONFIG.ROWS &&
+            newCol >= 0 && newCol < CONFIG.COLS &&
+            !maze[newRow][newCol].visited) {
+            neighbors.push({ row: newRow, col: newCol });
+        }
+    }
+
+    return neighbors;
+}
+
+/**
+ * 添加额外的通路，让迷宫更有趣
+ */
+function addExtraPassages() {
+    const extraPassages = Math.floor((CONFIG.ROWS * CONFIG.COLS) * 0.1);
+
+    for (let i = 0; i < extraPassages; i++) {
+        const row = Math.floor(Math.random() * CONFIG.ROWS);
+        const col = Math.floor(Math.random() * CONFIG.COLS);
+
+        if (maze[row][col].type === CONFIG.WALL) {
+            // 检查是否会使迷宫连通
+            const neighbors = getRoomNeighbors(row, col);
+            if (neighbors.length >= 2) {
+                maze[row][col].type = CONFIG.ROOM;
+            }
+        }
+    }
+}
+
+/**
+ * 获取周围的房间邻居
+ */
+function getRoomNeighbors(row, col) {
+    const neighbors = [];
+    const directions = [
+        { dr: -1, dc: 0 },
+        { dr: 1, dc: 0 },
+        { dr: 0, dc: -1 },
+        { dr: 0, dc: 1 }
+    ];
+
+    for (const { dr, dc } of directions) {
+        const newRow = row + dr;
+        const newCol = col + dc;
+
+        if (newRow >= 0 && newRow < CONFIG.ROWS &&
+            newCol >= 0 && newCol < CONFIG.COLS &&
+            maze[newRow][newCol].type === CONFIG.ROOM) {
+            neighbors.push({ row: newRow, col: newCol });
+        }
+    }
+
+    return neighbors;
+}
+
+/**
+ * 随机放置特殊元素
+ */
+function placeSpecialElements() {
+    const rooms = [];
+
+    // 收集所有房间
+    for (let i = 0; i < CONFIG.ROWS; i++) {
+        for (let j = 0; j < CONFIG.COLS; j++) {
+            if (maze[i][j].type === CONFIG.ROOM) {
+                rooms.push({ row: i, col: j });
+            }
+        }
+    }
+
+    // 打乱数组
+    shuffleArray(rooms);
+
+    // 放置实体（约 5%）
+    const entityCount = Math.floor(rooms.length * 0.05);
+    for (let i = 0; i < entityCount; i++) {
+        if (rooms[i]) {
+            maze[rooms[i].row][rooms[i].col].type = CONFIG.ENTITY;
+        }
+    }
+
+    // 放置安全出口（1-2 个）
+    const exitCount = Math.min(2, Math.floor(rooms.length * 0.02));
+    for (let i = entityCount; i < entityCount + exitCount; i++) {
+        if (rooms[i]) {
+            maze[rooms[i].row][rooms[i].col].type = CONFIG.EXIT;
+        }
+    }
+
+    // 放置物品（约 8%）
+    const itemCount = Math.floor(rooms.length * 0.08);
+    for (let i = entityCount + exitCount; i < entityCount + exitCount + itemCount; i++) {
+        if (rooms[i]) {
+            maze[rooms[i].row][rooms[i].col].type = CONFIG.ITEM;
+        }
+    }
+}
+
+/**
+ * Fisher-Yates 洗牌算法
+ */
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+/**
+ * 渲染迷宫
+ */
+function renderMaze() {
+    mazeElement.innerHTML = '';
+
+    for (let i = 0; i < CONFIG.ROWS; i++) {
+        for (let j = 0; j < CONFIG.COLS; j++) {
+            const room = maze[i][j];
+            const div = document.createElement('div');
+            div.className = `room ${room.type}`;
+            div.dataset.row = i;
+            div.dataset.col = j;
+
+            // 如果是已标记的房间
+            if (markedRooms.has(`${i},${j}`)) {
+                div.classList.add(CONFIG.MARKED);
+            }
+
+            // 添加点击事件
+            div.addEventListener('click', () => handleRoomClick(i, j));
+
+            // 添加悬停事件
+            div.addEventListener('mouseenter', () => handleRoomHover(i, j));
+
+            mazeElement.appendChild(div);
+        }
+    }
+}
+
+/**
+ * 处理房间点击
+ */
+function handleRoomClick(row, col) {
+    const key = `${row},${col}`;
+    const room = maze[row][col];
+
+    if (markedRooms.has(key)) {
+        markedRooms.delete(key);
+        roomElement = getRoomElement(row, col);
+        if (roomElement) roomElement.classList.remove(CONFIG.MARKED);
+    } else {
+        markedRooms.add(key);
+        roomElement = getRoomElement(row, col);
+        if (roomElement) roomElement.classList.add(CONFIG.MARKED);
+    }
+
+    updateRoomInfo(getRoomDescription(row, col));
+}
+
+/**
+ * 处理房间悬停
+ */
+function handleRoomHover(row, col) {
+    const room = maze[row][col];
+    if (room.type !== CONFIG.WALL) {
+        updateRoomInfo(getRoomDescription(row, col));
+    }
+}
+
+/**
+ * 获取房间描述
+ */
+function getRoomDescription(row, col) {
+    const room = maze[row][col];
+
+    if (room.type === CONFIG.WALL) {
+        return `位置：(${row}, ${col}) - 墙壁`;
+    }
+
+    let desc = `位置：(${row}, ${col}) - `;
+
+    switch (room.type) {
+        case CONFIG.ROOM:
+            desc += '普通房间';
             break;
-        }
+        case CONFIG.ENTITY:
+            desc += '⚠️ 有实体！小心！';
+            break;
+        case CONFIG.EXIT:
+            desc += '🚪 安全出口';
+            break;
+        case CONFIG.ITEM:
+            desc += '📦 发现物品（可能是杏仁水）';
+            break;
     }
 
-    return streak;
+    return desc;
 }
 
-// ==================== 渲染 ====================
-function renderHabits() {
-    const goodHabitsEl = document.getElementById('goodHabits');
-    const badHabitsEl = document.getElementById('badHabits');
+/**
+ * 获取房间元素
+ */
+function getRoomElement(row, col) {
+    return document.querySelector(`.room[data-row="${row}"][data-col="${col}"]`);
+}
 
-    const goodHabits = habits.filter(h => h.category === 'good');
-    const badHabits = habits.filter(h => h.category === 'bad');
+/**
+ * 更新房间信息
+ */
+function updateRoomInfo(text) {
+    roomInfoElement.textContent = text;
+}
 
-    // 渲染好习惯
-    if (goodHabits.length === 0) {
-        goodHabitsEl.innerHTML = '<p class="empty-message">暂无好习惯，点击「添加新习惯」开始吧！</p>';
-    } else {
-        goodHabitsEl.innerHTML = goodHabits.map(habit => renderHabitCard(habit)).join('');
-        attachEventListeners();
+/**
+ * 更新缩放级别
+ */
+function updateZoom() {
+    mapWrapper.style.transform = `translate(${translateX}px, ${translateY}px) scale(${zoomLevel})`;
+    zoomLevelElement.textContent = `${Math.round(zoomLevel * 100)}%`;
+}
+
+/**
+ * 拖拽功能
+ */
+const mapContainer = document.querySelector('.map-container');
+
+mapContainer.addEventListener('mousedown', (e) => {
+    if (e.target.closest('.room')) {
+        isDragging = true;
+        startX = e.clientX - translateX;
+        startY = e.clientY - translateY;
+        mapContainer.style.cursor = 'grabbing';
     }
+});
 
-    // 渲染坏习惯
-    if (badHabits.length === 0) {
-        badHabitsEl.innerHTML = '<p class="empty-message">暂无坏习惯</p>';
-    } else {
-        badHabitsEl.innerHTML = badHabits.map(habit => renderHabitCard(habit)).join('');
-        attachEventListeners();
+document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+
+    e.preventDefault();
+    translateX = e.clientX - startX;
+    translateY = e.clientY - startY;
+    updateZoom();
+});
+
+document.addEventListener('mouseup', () => {
+    isDragging = false;
+    mapContainer.style.cursor = 'grab';
+});
+
+// 滚轮缩放
+mapContainer.addEventListener('wheel', (e) => {
+    e.preventDefault();
+
+    const delta = e.deltaY > 0 ? -0.1 : 0.1;
+    const newZoom = zoomLevel + delta;
+
+    // 限制缩放范围
+    if (newZoom >= 0.5 && newZoom <= 3) {
+        zoomLevel = newZoom;
+        updateZoom();
     }
-}
+});
 
-function renderHabitCard(habit) {
-    const today = new Date().toISOString().split('T')[0];
-    const isCheckedInToday = habit.history.includes(today);
-    const streakText = habit.streak > 0 ? `🔥连续 ${habit.streak}天` : '还未开始';
+// 按钮事件
+regenerateBtn.addEventListener('click', () => {
+    markedRooms.clear();
+    translateX = 0;
+    translateY = 0;
+    zoomLevel = 1;
+    updateZoom();
+    initMaze();
+});
 
-    return `
-        <div class="habit-card" data-id="${habit.id}">
-            <div class="habit-info">
-                <div class="habit-name">${escapeHtml(habit.name)}</div>
-                <div class="habit-stats"><span class="streak">${streakText}</span></div>
-            </div>
-            <div class="habit-actions">
-                <button class="btn btn-small btn-checkin ${isCheckedInToday ? 'disabled' : ''}"
-                        data-id="${habit.id}"
-                        ${isCheckedInToday ? 'disabled' : ''}>
-                    ${isCheckedInToday ? '已打卡' : '打卡'}
-                </button>
-                <button class="btn btn-small btn-delete" data-id="${habit.id}">删除</button>
-            </div>
-        </div>
-    `;
-}
-
-function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-}
-
-function attachEventListeners() {
-    // 打卡按钮
-    document.querySelectorAll('.btn-checkin').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const id = this.dataset.id;
-            if (!this.disabled) {
-                checkIn(id);
-            }
-        });
-    });
-
-    // 删除按钮
-    document.querySelectorAll('.btn-delete').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const id = this.dataset.id;
-            const habit = habits.find(h => h.id === id);
-            if (habit && confirm(`确定要删除习惯「${habit.name}」吗？`)) {
-                deleteHabit(id);
-            }
-        });
-    });
-}
-
-// ==================== 统计 ====================
-function updateStats() {
-    const statsDisplay = document.getElementById('statsDisplay');
-
-    if (habits.length === 0) {
-        statsDisplay.innerHTML = '<p class="empty-message">暂无数据</p>';
-        return;
+zoomInBtn.addEventListener('click', () => {
+    if (zoomLevel < 3) {
+        zoomLevel += 0.1;
+        updateZoom();
     }
+});
 
-    // 计算本月数据
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
+zoomOutBtn.addEventListener('click', () => {
+    if (zoomLevel > 0.5) {
+        zoomLevel -= 0.1;
+        updateZoom();
+    }
+});
 
-    const thisMonthHabits = habits.filter(h => {
-        const date = new Date(h.createdAt);
-        return date.getFullYear() === year && date.getMonth() === month;
-    });
-
-    // 计算总打卡次数和完成率
-    let totalCheckIns = 0;
-    let totalPossible = 0;
-
-    habits.forEach(habit => {
-        habit.history.forEach(date => {
-            const d = new Date(date);
-            if (d.getFullYear() === year && d.getMonth() === month) {
-                totalCheckIns++;
-            }
-        });
-    });
-
-    // 计算本月总天数
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const totalHabitsCount = habits.length;
-    totalPossible = daysInMonth * totalHabitsCount;
-
-    const completionRate = totalPossible > 0 ? Math.round((totalCheckIns / totalPossible) * 100) : 0;
-    const totalStreak = habits.reduce((sum, h) => sum + h.streak, 0);
-
-    statsDisplay.innerHTML = `
-        <div class="stat-item">
-            <div class="stat-value">${habits.length}</div>
-            <div class="stat-label">总习惯数</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-value">${completionRate}%</div>
-            <div class="stat-label">本月完成率</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-value">${totalStreak}</div>
-            <div class="stat-label">总连续天数</div>
-        </div>
-    `;
-}
-
-// ==================== 弹窗控制 ====================
-function initModal() {
-    const modal = document.getElementById('addModal');
-    const showBtn = document.getElementById('showAddModal');
-    const closeBtn = document.querySelector('.close');
-
-    showBtn.addEventListener('click', () => {
-        modal.classList.add('active');
-    });
-
-    closeBtn.addEventListener('click', () => {
-        modal.classList.remove('active');
-    });
-
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            modal.classList.remove('active');
-        }
-    });
-
-    // 表单提交
-    document.getElementById('addHabitForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const name = document.getElementById('habitName').value.trim();
-        const category = document.getElementById('habitCategory').value;
-
-        if (name) {
-            addHabit(name, category);
-            this.reset();
-            modal.classList.remove('active');
-        }
-    });
-}
-
-// ==================== 初始化 ====================
-function init() {
-    loadHabits();
-    initModal();
-    renderHabits();
-    updateStats();
-}
-
-// 页面加载时初始化
-document.addEventListener('DOMContentLoaded', init);
+// 初始化
+mapContainer.style.cursor = 'grab';
+initMaze();
