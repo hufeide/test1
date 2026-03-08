@@ -1,10 +1,45 @@
-# harness_example_1
+# test1
 
-Harness 技能示例项目 - 用于学习和测试自动化项目引导系统。
+Harness 技能示例项目
 
 ## 快速开始
 
-参考 `docs/GUIDE.md` 了解完整的开发流程。
+### 运行方式
+
+1. **直接打开**：在浏览器中打开 `index.html` 文件
+2. **使用本地服务器**：
+   ```bash
+   # Python
+   python -m http.server 8000
+
+   # 或者使用 Node.js
+   npx serve
+   ```
+
+3. **访问**：打开浏览器访问 `http://localhost:8000`
+## 技术栈
+
+- HTML5
+- CSS3
+## 项目结构
+
+```
+├── config/          # 项目配置
+│   ├── project.json # GitHub 项目信息
+│   ├── permissions.json # 权限配置
+│   └── env.json     # 环境配置
+├── docs/            # 文档
+│   ├── plans/       # 计划文档
+│   └── decisions/   # 决策记录
+├── scripts/         # 工具脚本
+├── src/             # 源代码
+│   ├── html/        # HTML 文件
+│   ├── css/         # CSS 样式文件
+│   ├── js/          # JavaScript 文件
+│   └── images/      # 图片资源
+├── tests/           # 测试文件
+└── index.html       # 入口文件
+```
 
 ## 开发工作流
 
@@ -24,12 +59,6 @@ Harness 技能示例项目 - 用于学习和测试自动化项目引导系统。
 | "查看状态" | 显示项目状态 |
 | "检查设置" | 运行设置检查 |
 
-## 项目结构
+## 链接
 
-```
-├── config/          # 项目配置
-├── docs/            # 文档
-├── scripts/         # 工具脚本
-├── src/             # 源代码
-└── tests/           # 测试文件
-```
+- **GitHub 仓库**: [https://github.com/hufeide/test1](https://github.com/hufeide/test1)

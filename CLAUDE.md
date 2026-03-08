@@ -4,54 +4,39 @@ This file provides guidance to Claude Code when working with code in this reposi
 
 ## 项目概述
 
-Harness 技能示例项目 - 用于学习和测试自动化项目引导系统。
+Harness 技能示例项目
 
 ## 技术栈
 
-- 前端：HTML/CSS/JavaScript
-- 工具：Harness Skill (自动化引导系统)
+- HTML5
+- CSS3
+## 运行方式
 
-## 开发命令
+### 运行方式
 
-```bash
-# 运行测试
-npm test
+1. **直接打开**：在浏览器中打开 `index.html` 文件
+2. **使用本地服务器**：
+   ```bash
+   python -m http.server 8000
+   ```
 
-# 运行 lint
-npm run lint
-```
-
+3. **访问**：打开浏览器访问 `http://localhost:8000`
 ## 项目结构
 
 ```
 ├── config/          # 项目配置
-│   ├── project.json # GitHub 项目信息
-│   ├── permissions.json # 权限配置
-│   └── env.json     # 环境配置
 ├── docs/            # 文档
 │   ├── plans/       # 计划文档
 │   └── decisions/   # 决策记录
 ├── scripts/         # 工具脚本
-├── src/             # 源代码（所有代码文件）
+├── src/             # 源代码
 │   ├── html/        # HTML 文件
 │   ├── css/         # CSS 样式文件
 │   ├── js/          # JavaScript 文件
 │   └── images/      # 图片资源
 ├── tests/           # 测试文件
-└── dist/            # 构建输出（HTML/CSS/JS 平铺结构）
+└── index.html       # 入口文件
 ```
-
-## 代码组织规则
-
-**所有源代码必须放到 `src/` 目录下：**
-- HTML 文件 → `src/html/`
-- CSS 文件 → `src/css/`
-- JavaScript 文件 → `src/js/`
-- 图片资源 → `src/images/`
-
-**构建输出：**
-- 项目构建时，`src/` 下的文件会被平铺到 `dist/` 目录
-- `dist/index.html` 是入口文件
 
 ## 工作流
 
