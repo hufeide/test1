@@ -1,31 +1,35 @@
-# Harness Example Project
+# harness_example_1
 
-一个用于演示 Harness Skill 引导系统的示例项目。
+Harness 技能示例项目 - 用于学习和测试自动化项目引导系统。
 
 ## 快速开始
 
-1. **项目初始化**: 已完成 ✅
-2. **需求探索**: 使用 `/brainstorming` 探索需求
-3. **创建计划**: 使用 `/writing-plans` 创建实现计划
-4. **开发实现**: 使用各种开发技能
-5. **完成验证**: 使用 `/verification-before-completion` 验证
+参考 `docs/GUIDE.md` 了解完整的开发流程。
 
-## 如何使用 Harness Skill
+## 开发工作流
 
-完全使用**自然语言**，无需记忆命令：
+1. **需求分析** - 使用 `/brainstorming` 探索需求
+2. **创建计划** - 使用 `/writing-plans` 制定实施方案
+3. **分支开发** - 使用 `/using-git-worktrees` 创建功能分支
+4. **代码实现** - 完成功能开发
+5. **验证测试** - 使用 `/verification-before-completion` 验证
+6. **合并代码** - 使用 `/finishing-a-development-branch` 创建 PR
 
-- "我迷路了" → 显示完整引导菜单
-- "下一步做什么" → 显示下一步建议
-- "查看状态" → 显示项目状态
-- "检查设置" → 运行设置检查
+## 常用命令
 
-## 技能集成
+| 说什么 | 做什么 |
+|--------|--------|
+| "我迷路了" | 显示完整引导菜单 |
+| "下一步做什么" | 显示下一步建议 |
+| "查看状态" | 显示项目状态 |
+| "检查设置" | 运行设置检查 |
 
-本项目集成了以下 Claude Code 技能：
-- `/brainstorming` - 需求探索
-- `/writing-plans` - 创建计划
-- `/test-driven-development` - TDD 开发
-- `/systematic-debugging` - 调试
-- `/using-git-worktrees` - 分支管理
-- `/requesting-code-review` - 代码审查
-- `/verification-before-completion` - 完成验证
+## 项目结构
+
+```
+├── config/          # 项目配置
+├── docs/            # 文档
+├── scripts/         # 工具脚本
+├── src/             # 源代码
+└── tests/           # 测试文件
+```

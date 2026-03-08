@@ -1,0 +1,13 @@
+{
+  "github": {
+    "user": "zhijinzhong",
+    "repo": "harness_example_1",
+    "url": "https://github.com/zhijinzhong/harness_example_1",
+    "token": ""
+  },
+  "project": {
+    "name": "harness_example_1",
+    "description": "Harness 技能示例项目",
+    "default_branch": "main"
+  }
+}
