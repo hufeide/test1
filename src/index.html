@@ -3,53 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>胡浩哲 - 个人主页</title>
+    <title>我的项目</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="container">
-        <!-- 头部区域 -->
-        <header class="header">
-            <div class="avatar">
-                <img src="images/avatar.jpg" alt="胡浩哲" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">胡</div>
-            </div>
-            <h1 class="name">胡浩哲</h1>
-            <p class="tagline">你好，欢迎来到我的个人主页</p>
-        </header>
+    <header>
+        <nav>
+            <div class="logo">我的项目</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </nav>
+    </header>
 
-        <!-- 简介区域 -->
-        <section class="section about">
-            <h2 class="section-title">关于我</h2>
-            <div class="content">
-                <p>这里是我的个人简介。我热衷于探索新技术，喜欢创造有价值的产品。</p>
-                <p>欢迎与我交流和合作！</p>
-            </div>
+    <main>
+        <section id="home" class="hero">
+            <h1>欢迎来到我的项目</h1>
+            <p>这是一个基于 Harness 技能流程的现代化项目</p>
         </section>
 
-        <!-- 联系方式区域 -->
-        <section class="section contact">
-            <h2 class="section-title">联系方式</h2>
-            <div class="content">
-                <div class="contact-item">
-                    <span class="contact-label">邮箱</span>
-                    <a href="mailto:your.email@example.com">your.email@example.com</a>
-                </div>
-                <div class="contact-item">
-                    <span class="contact-label">微信</span>
-                    <span>your-wechat</span>
-                </div>
-                <div class="contact-item">
-                    <span class="contact-label">GitHub</span>
-                    <a href="https://github.com/yourusername" target="_blank">yourusername</a>
-                </div>
-            </div>
+        <section id="about" class="about">
+            <h2>关于项目</h2>
+            <p>项目描述待补充...</p>
         </section>
 
-        <!-- 页脚 -->
-        <footer class="footer">
-            <p>&copy; 2026 胡浩哲。All rights reserved.</p>
-        </footer>
-    </div>
+        <section id="contact" class="contact">
+            <h2>联系我们</h2>
+            <p>联系方式待补充...</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 我的项目。All rights reserved.</p>
+    </footer>
 </body>
 </html>
