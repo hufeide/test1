@@ -1,13 +1,13 @@
 {
-  "name": "我的项目",
-  "version": "1.0.0",
-  "description": "一个基于 Harness 技能流程的现代化项目",
-  "author": "",
-  "repository": "",
-  "keywords": [],
-  "techStack": ["HTML5", "CSS3", "JavaScript"],
-  "scripts": {
-    "start": "python -m http.server 8000",
-    "dev": "npx serve"
+  "github": {
+    "user": "hufeide",
+    "repo": "test1",
+    "url": "https://github.com/hufeide/test1.git",
+    "token": ""
+  },
+  "project": {
+    "name": "test1",
+    "description": "我的项目",
+    "default_branch": "main"
   }
 }
