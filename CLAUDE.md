@@ -4,38 +4,40 @@ This file provides guidance to Claude Code when working with code in this reposi
 
 ## 项目概述
 
-在此描述你的项目。
+我的项目
 
 ## 技术栈
 
-- 前端：...
-- 后端：...
-- 数据库：...
+- HTML5
+- CSS3
+- 响应式设计
 
-## 开发命令
+## 运行方式
 
-```bash
-# 安装依赖
-npm install
+### 运行方式
 
-# 运行开发服务器
-npm run dev
+1. **直接打开**：在浏览器中打开 `src/index.html` 文件
+2. **使用本地服务器**：
+   ```bash
+   # Python
+   python -m http.server 8000
 
-# 运行测试
-npm test
+   # 或者使用 Node.js
+   npx serve
+   ```
 
-# 运行 lint
-npm run lint
-```
+3. **访问**：打开浏览器访问 `http://localhost:8000`
 
 ## 项目结构
 
 ```
-src/
-├── components/   # React 组件
-├── pages/        # 页面
-├── utils/        # 工具函数
-└── styles/       # 样式文件
+├── config/          # 项目配置
+├── docs/            # 文档
+│   ├── plans/       # 计划文档
+│   └── decisions/   # 决策记录
+├── scripts/         # 工具脚本
+├── src/             # 源代码
+├── tests/           # 测试文件
 ```
 
 ## 工作流
@@ -45,3 +47,22 @@ src/
 3. 使用 `/using-git-worktrees` 创建功能分支
 4. 开发完成后使用 `/verification-before-completion` 验证
 5. 使用 `/finishing-a-development-branch` 创建 PR
+
+## Harness 技能命令
+
+| 命令 | 用途 |
+|------|------|
+| `/brainstorming` | 需求探索 |
+| `/writing-plans` | 创建计划 |
+| `/test-driven-development` | TDD 开发 |
+| `/systematic-debugging` | 调试 |
+| `/using-git-worktrees` | 分支管理 |
+| `/requesting-code-review` | 代码审查 |
+| `/verification-before-completion` | 完成验证 |
+
+## 自然语言触发
+
+- "我迷路了" - 显示完整引导菜单
+- "下一步做什么" - 显示下一步建议
+- "查看状态" - 显示项目状态
+- "检查设置" - 运行设置检查
